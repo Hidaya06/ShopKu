@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopKu - Toko Online</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HALAMAN AUTENTIKASI -->
+  <section id="auth-section" class="auth-section">
+    <div class="auth-card">
+      <h1 class="logo">ShopKu</h1>
+      <p class="subtitle">Belanja mudah, aman, dan nyaman.</p>
+
+      <div class="auth-tabs">
+        <button id="show-login" class="tab active" type="button">Login</button>
+        <button id="show-register" class="tab" type="button">Daftar Akun</button>
+      </div>
+
+      <form id="login-form">
+        <h2>Selamat Datang!</h2>
+        <label>Email</label>
+        <input id="login-email" type="email" placeholder="Masukkan email" required>
+
+        <label>Password</label>
+        <input id="login-password" type="password" placeholder="Masukkan password" required>
+
+        <button class="primary-btn" type="submit">Login</button>
+      </form>
+
+      <form id="register-form" class="hidden">
+        <h2>Buat Akun Baru</h2>
+        <label>Nama Lengkap</label>
+        <input id="register-name" type="text" placeholder="Nama lengkap" required>
+
+        <label>Email</label>
+        <input id="register-email" type="email" placeholder="Masukkan email" required>
+
+        <label>Password</label>
+        <input id="register-password" type="password" minlength="6" placeholder="Minimal 6 karakter" required>
+
+        <button class="primary-btn" type="submit">Daftar Sekarang</button>
+      </form>
+
+      <p id="auth-message" class="message" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- HALAMAN TOKO -->
+  <section id="shop-section" class="hidden">
+    <header class="navbar">
+      <a class="logo" href="#" id="home-link">ShopKu</a>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Produk</a>
+        <button id="cart-button" class="nav-button" type="button">
+          Keranjang (<span id="cart-count">0</span>)
+        </button>
+      </nav>
+
+      <div class="account-area">
+        <span id="account-name"></span>
+        <button id="logout-button" class="logout-btn" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div>
+          <p class="eyebrow">SELAMAT DATANG DI SHOPKU</p>
+          <h1>Belanja kebutuhanmu dengan mudah.</h1>
+          <p>Temukan produk pilihan dengan harga terbaik.</p>
+          <a href="#products" class="primary-btn hero-link">Belanja Sekarang</a>
+        </div>
+      </section>
+
+      <section id="products" class="products-section">
+        <div class="section-heading">
+          <div>
+            <h2>Produk Kami</h2>
+            <p>Pilih produk yang ingin kamu beli.</p>
+          </div>
+          <input id="search-input" type="search" placeholder="Cari produk...">
+        </div>
+        <div id="product-list" class="product-grid"></div>
+      </section>
+
+      <section class="orders-section">
+        <div class="section-heading">
+          <div>
+            <h2>Riwayat Pesanan</h2>
+            <p>Daftar pesanan dari akunmu.</p>
+          </div>
+          <button id="refresh-orders" class="secondary-btn" type="button">Muat Ulang</button>
+        </div>
+        <div id="order-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 ShopKu. Semua hak dilindungi.</p>
+    </footer>
+  </section>
+
+  <!-- MODAL KERANJANG -->
+  <div id="cart-modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="close-btn" data-close="cart-modal" type="button">×</button>
+      <h2>Keranjang Belanja</h2>
+      <div id="cart-items"></div>
+      <div class="cart-total">
+        Total: <strong id="cart-total">Rp0</strong>
+      </div>
+      <button id="checkout-button" class="primary-btn" type="button">Lanjut Checkout</button>
+    </div>
+  </div>
+
+  <!-- MODAL CHECKOUT -->
+  <div id="checkout-modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="close-btn" data-close="checkout-modal" type="button">×</button>
+      <h2>Checkout Pesanan</h2>
+
+      <form id="checkout-form">
+        <label>Nama Penerima</label>
+        <input id="buyer-name" type="text" required>
+
+        <label>Nomor Telepon</label>
+        <input id="buyer-phone" type="tel" required>
+
+        <label>Alamat Lengkap</label>
+        <textarea id="buyer-address" rows="3" required></textarea>
+
+        <label>Metode Pembayaran</label>
+        <select id="payment-method" required>
+          <option value="">Pilih pembayaran</option>
+          <option value="COD">Bayar di Tempat (COD)</option>
+          <option value="Transfer Bank">Transfer Bank (simulasi)</option>
+          <option value="E-Wallet">E-Wallet (simulasi)</option>
+        </select>
+
+        <p class="checkout-total">Total: <strong id="checkout-total">Rp0</strong></p>
+        <button class="primary-btn" type="submit">Buat Pesanan</button>
+      </form>
+      <p id="checkout-message" class="message" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- SUPABASE DAN JAVASCRIPT -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
